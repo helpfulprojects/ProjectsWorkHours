@@ -1,0 +1,140 @@
+1. 2026-02-01 23:12 2026-02-02 22:59
+	1. installed XNA framework
+	2. have no idea where to go from here
+	3. xna is based on directX so kinda iffy on continuing here
+	4. the learning curve will be too harsh, will be a lot simpler just continuing to work on the minecraft project
+	5. FNA and monogame are alternative but very likely they still use xna
+	6. I need to create a Windows Game visual studio C# project
+	7. I think I am missing XNA Game Studio installation
+	8. I can extract the installer and maybe install just what I need
+2. 2026-02-03 15:06 2026-02-03 16:06
+	1. managed to run a simple XNA framework project in visual studio 2026!!!!!!!! Massive. Have a trinagle on screen and game closes on pressing ESC.
+3. 2026-02-04 18:11 2026-02-04 19:12
+	1. found terraria sprites in old Youtube folder for the video projects
+	2. rendering dirt atlas and a single dirt block using sprite batch and rectangle just like monogame
+4. 2026-02-05 13:51 2026-02-05 14:57
+	1. have simple flat terrain
+	2. drawing all the blocks at same time
+	3. have camera that I can move around in the world
+	4. lags a lot drawing all the blocks
+	5. looked at again how terraria renders
+	6. render doc nor intel graphics cannot capture xna framework build - old directX used
+	7. banger idea to cull out only the blocks in the camera view
+5. 2026-02-06 18:32 2026-02-06 19:32
+	1. can render the terrain without lag no matter how big the world is by drawing only visible blocks
+	2. can zoom in and out
+	3. have terrain gen by reading from the noise texture but not properly
+	4. noise texture imported with wrong dimensions
+	5. dirt tile texture has proper dimensions
+	6. will split the texture, I think there is limit to the size as ~4096 https://stackoverflow.com/questions/14206011/large-texture2d-in-xna
+6. 2026-02-07 14:21 2026-02-07 15:27
+	1. fixed the bug of having weird space between blocks
+	2. now properly reading the noise texture by splitting it in 3 parts
+	3. found the tiles template again https://github.com/tModLoader/tModLoader/wiki/Basic-Tile
+	4. will read the tiles around blocks once instead of every time I draw and update on block placement and removal
+	5. the type will tell the texture, the state will tell which part of the texture
+7. 2026-02-08 19:01 2026-02-08 20:00
+	1. will store blocks as block data class
+	2. will store as 2 seperate ints as flags the dirt and air neighbours and maybe random number from 1-3 using 3 more flags?
+	3. have block renderer that when taking a block and its data will determine the texture and which exact sprite
+	4. thought of for each possible number for the flag to map to a position in the tile map but that's 16 variations just for version 1. It would be 48 for 3 versions
+8. 2026-02-09 19:09 2026-02-09 20:17
+	1. captured hurting blocks
+	2. blocks hurt effect - first draw the block then the hurt effect over it
+	3. will assign the same ids for the same type of terrain organized in 3 arrays and the neighbours will determine which ID it should be and the random value which array
+	4. in tiled deciding on a order for the index to tile maping
+9. 2026-02-10 17:55 2026-02-10 19:00
+	1. picking and drawing the right dirt tile sprite based on air neighbour
+	2. implemented stone with same interaction as with dirt
+	3. realised my current solution with using unity as helper doesn't work as expected
+	4. will use from a lower level for a different perlin noise for stone
+10. 2026-02-11 15:24 2026-02-11 16:27
+	1. stone is using same perlin texture but different Y
+	2. have the whole perlin noise texture in one 2D array
+	3. Each block gets a random number <3 upon creation
+	4. every block now randomly picks from one of the 3 variants for the tile
+	5. will add grass blocks on surface level as well
+	6. will implement character and paralax scroll next
+11. 2026-02-12 13:54 2026-02-12 15:06
+	1. have grass block
+	2. player sprites in one big texture
+	3. rendering player
+	4. camera follows player
+	5. have gravity
+12. 2026-02-13 18:38 2026-02-13 19:38
+	1. moving player down until block bellow is air
+	2. have gravity speed like in my minecraft clone
+	3. will use accelaration velocity and friction 
+	4. have to multiply everything by delta time
+	5. will draw out debug lines, points, rectangles to help me setup collision
+	6. drawing out the collision bounding box of the player!!!
+13. 2026-02-14 13:04 2026-02-14 14:06
+	1. collision bounding box finally follows the player properly
+	2. the gap between player and block is because of the increasing velocity
+	3. seeing in slow motion exactly what happens when there is collision
+	4. have pixel perfect collision with the ground and can move left to right now
+	5. need to add friction left and right when not moving
+	6. need to flip character sprite when moving left/right
+	7. add jump
+	8. collide on all sides
+14. 2026-02-15 15:56 2026-02-15 16:59
+	1. have friction when not moving left/right
+	2. have cap for acceleration
+	3. layed down same collision resolution as I had in minecraft
+	4. the first time I collide falling down with the block the overlap is too big and it continues to push me down
+	5. instead of looking at the overlaps I will look at difference from previous location to determine whether to push player up or down
+15. 2026-02-16 14:34 2026-02-16 15:34
+	1. collisions overlap wasnt working because Rectangle bounds is in ints
+	2. implemented Rectangle float class
+	3. Have collision dots check all around player
+	4. imported classes for animation and xml reading from the stardewvalley project
+	5. will be cool to have the trees after the animations, paralax background, breaking and placing blocks
+16. 2026-02-17 15:40 2026-02-17 17:29
+	1. found program that can convert pngs to xnbs that old xna framework can accept
+	2. terraria player animations https://terraria.wiki.gg/wiki/Character_styles
+	3. have walk left/right animations, idle, fly and fall
+	4. reading xnbs just like I did in monogame!!!
+	5. next I need mining/placing blocks, trees and paralax scroll effect
+	6. should have some delay between transition of some animations
+17. 2026-02-18 15:07 2026-02-18 16:09
+	1. drawing order now follows the depth value
+	2. drawing all 3 backgrounds
+	3. background movement sorta okay
+18. 2026-02-19 15:04 2026-02-19 16:09
+	1. tree quads seem to have some overlap
+	2. the base has chance on left/right to have a quad, then again upwards by 2
+	3. height between 7-15
+	4. will have array with world width size where the index will represent the X location of the tree.... or??
+	5. almost done with setting a tree spawn location just using dirt block type
+19. 2026-02-20 14:53 2026-02-20 15:55
+	1. no more collision with trees
+	2. trees have variable height
+	3. trees are at least 5 blocks away from each other
+	4. have tileset class that allows me to create a rectangle coords using just ids of the blocks
+20. 2026-02-21 15:41 2026-02-21 17:38
+	1. trees have branches
+	2. trees have tops
+	3. improved trees tiling
+	4. need to better position the tree branches
+	5. looking at all the immediate neighbours is 100% needed for blocks but can go by for now with the simpler version
+21. 2026-02-22 12:41 2026-02-22 13:54
+	1. tree branches are aligned
+	2. adding shadows would be so cool
+	3. terrain should see trees as air and trees should see terrain as air
+	4. getair neighbours will be split in seperate functions for each direction
+	5. will set the tile index of the tree manually for each block
+22. 2026-02-22 13:55 2026-02-22 14:58
+	1. I have foliage spawning with all the possible variants!!!
+	2. dont forget about changing the mouse sprite
+	3. I can use the same block light sky light system as in minecraft
+	4. terraria doesnt have minecrafts infinte 15 skylight in downward direction
+23. 2026-02-22 14:58 2026-02-22 16:02
+	1. I now have some sort of a power menu that allows me to control the time, give me items etc!!! super cool
+	2. installed a mod that allows me everything !!!
+	3. blocks with "air" neighbours will have maximum light and will queue up their non lighted neighbours for less light level
+	4. by default none of the blocks will have light
+24. 2026-02-22 16:02 2026-02-22 17:03
+	1. have light level for blocks working good enough
+	2. I've reached good enough point, best to leave this for next video where I have good base for holding items, item drops, UI, ores, crafting, maybe seperate video caves/crafting/ores idk. Then another video where I add the first boss.
+	3. fixed the lighting bug by rounding the camera positions on getting the transform
+	4. reordering/cleaning up the video clips
